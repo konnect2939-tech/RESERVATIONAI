@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>네일요 · 네일 예약</title>
+  <link rel="preload" href="static/fonts/jalnan2-subset.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+  <link rel="stylesheet" href="static/css/app.css">
+  <meta name="theme-color" content="#f6e8cc">
+</head>
+<body class="flex min-h-screen flex-col font-sans text-[16px] text-pine-900 antialiased">
+  <div style="background:#3b2417;color:#fffaf0;text-align:center;padding:10px 16px;font-size:15px;font-weight:700">디자인 미리보기예요 · 실제 예약 기능은 준비 중이에요</div><div class="retro-stripe h-2" aria-hidden="true"></div>
+  <header class="sticky top-0 z-20 border-b-2 border-pine-800 bg-cream-100">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+      <a href="#" class="flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-pine-800">
+        
+        <img src="static/img/shops/nailyo/logo-sm.webp" alt="네일요" width="208" height="80" decoding="async" class="h-9 w-auto">
+        
+        <span class="rounded-full border-2 border-pine-800 bg-teal-500 px-2 py-0.5 text-[12px] font-bold text-white">예약</span>
+      </a>
+      
+      <nav class="hidden items-center gap-6 text-[15px] font-semibold md:flex" aria-label="바로가기">
+        <a href="#designers" class="hover:underline hover:underline-offset-4">디자이너</a>
+        <a href="#menu" class="hover:underline hover:underline-offset-4">메뉴 &amp; 가격</a>
+        <a href="#reserve" class="hover:underline hover:underline-offset-4">예약하기</a>
+      </nav>
+      
+      
+      
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+
+
+
+<section class="sunburst relative overflow-hidden border-b-2 border-pine-800" aria-labelledby="hero-title">
+  
+  <div class="pointer-events-none absolute inset-0 hidden md:block" aria-hidden="true">
+    <img src="static/img/stickers/hand-reach.webp" alt="" loading="lazy" decoding="async" width="435" height="496" class="absolute -left-6 bottom-0 w-[230px] lg:w-[290px]">
+    <img src="static/img/stickers/hand-bottle.webp" alt="" loading="lazy" decoding="async" width="358" height="513" class="absolute -right-2 bottom-0 w-[190px] lg:w-[240px]">
+    <img src="static/img/stickers/sparkle-mustard.webp" alt="" loading="lazy" decoding="async" width="101" height="152" class="absolute left-[18%] top-10 w-10">
+    <img src="static/img/stickers/sparkle-teal.webp" alt="" loading="lazy" decoding="async" width="98" height="146" class="absolute right-[20%] top-16 w-9">
+    <img src="static/img/stickers/sun.webp" alt="" loading="lazy" decoding="async" width="175" height="178" class="absolute right-[8%] top-8 w-20">
+    <img src="static/img/stickers/flower-pink.webp" alt="" loading="lazy" decoding="async" width="207" height="181" class="absolute left-[8%] top-12 w-20">
+    <img src="static/img/stickers/daisy.webp" alt="" loading="lazy" decoding="async" width="138" height="135" class="absolute left-[24%] bottom-10 w-12">
+    <img src="static/img/stickers/heart.webp" alt="" loading="lazy" decoding="async" width="90" height="87" class="absolute right-[24%] bottom-14 w-10">
+  </div>
+  <div class="relative mx-auto max-w-3xl px-4 pb-14 pt-12 text-center sm:pb-20 sm:pt-16">
+    <p class="inline-block rounded-full border-2 border-pine-800 bg-cream-50 px-4 py-1.5 text-[14px] font-bold shadow-retro">원하는 스타일을 골라 예약하세요</p>
+    
+    <h1 id="hero-title" class="mt-6"><img src="static/img/shops/nailyo/logo-full.webp" alt="네일요" width="640" height="301" fetchpriority="high" decoding="async" class="mx-auto w-[300px] sm:w-[440px]"></h1>
+    
+    <p class="mt-6 inline-block rounded-full border-2 border-pine-800 bg-tomato-500 px-6 py-2 text-[18px] font-extrabold text-white shadow-retro">Nail Reservation</p>
+    <p class="mt-6 text-[18px] font-bold">디자이너 선택부터 상품, 날짜와 시간까지 한 번에</p>
+    <p class="mt-1 text-[15px] text-pine-700">예약 요청 후 예약금을 보내 주시면 확인 후 확정돼요</p>
+    <div class="mt-7 flex flex-wrap justify-center gap-3">
+      <a href="#reserve" class="retro-pill bg-peach-500 px-7 text-[16px] hover:brightness-105">네일 예약하기</a>
+      <a href="#menu" class="retro-pill bg-cream-50 px-7 text-[16px] hover:bg-white">메뉴 보기</a>
+    </div>
+  </div>
+</section>
+
+<div id="app" class="mx-auto max-w-6xl px-4 pb-4 sm:px-6">
+
+  
+
+  <form id="booking" action="#" onsubmit="return false">
+
+    
+    <fieldset id="designers" class="mt-14 scroll-mt-24">
+      <legend class="sr-only">디자이너 선택</legend>
+      <div class="flex items-end gap-3">
+        <div>
+          <p class="section-kicker" aria-hidden="true"><span class="step-badge">1</span>Designers</p>
+          <h2 class="font-display text-[30px] leading-tight sm:text-[40px]" aria-hidden="true">디자이너 선생님</h2>
+        </div>
+        <img src="static/img/stickers/polish.webp" alt="" aria-hidden="true" width="221" height="471" loading="lazy" class="mb-1 w-7 -rotate-12 sm:w-9">
+      </div>
+      <p class="mt-2 text-[15px] text-pine-700">원하는 스타일과 맞는 선생님을 골라 예약하세요.</p>
+      
+      <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5">
+        
+        
+        <label class="group block cursor-pointer">
+          <input type="radio" name="staff" value="585a88ec-8d00-4bd7-ad22-f3154b04fa0d" class="sel peer sr-only" >
+          <span class="flex h-full flex-col rounded-t-full rounded-b-[20px] border-2 border-pine-800 p-2.5 shadow-card transition group-hover:-translate-y-0.5 peer-focus-visible:outline peer-focus-visible:outline-4 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal-500 bg-cream-50">
+            
+            <span class="block aspect-[4/5] overflow-hidden rounded-t-full border-2 border-pine-800 bg-peach-500">
+              <img src="static/img/designers/sua.webp" alt="수아 디자이너 일러스트" width="480" height="600" loading="lazy" decoding="async" class="h-full w-full object-cover">
+            </span>
+            
+            <span class="mt-3 block text-center text-[18px] font-extrabold leading-tight">수아 디자이너</span>
+            <span class="mt-1 block min-h-[2.5em] text-center text-[13px] font-semibold leading-snug text-teal-600">연장·화려아트·타샵아트, 캐릭터 드로잉·프렌치 추천. 빠른 시술과 높은 유지력</span>
+            <span class="mt-2 flex min-h-[44px] items-center justify-center rounded-full border-2 border-pine-800 text-[14px] font-bold shadow-retro bg-peach-500">
+              이 디자이너 선택</span>
+          </span>
+        </label>
+        
+        
+        <label class="group block cursor-pointer">
+          <input type="radio" name="staff" value="6a87870b-254e-46e4-8b2e-d9c22d878df0" class="sel peer sr-only" >
+          <span class="flex h-full flex-col rounded-t-full rounded-b-[20px] border-2 border-pine-800 p-2.5 shadow-card transition group-hover:-translate-y-0.5 peer-focus-visible:outline peer-focus-visible:outline-4 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal-500 bg-cream-50">
+            
+            <span class="block aspect-[4/5] overflow-hidden rounded-t-full border-2 border-pine-800 bg-teal-500">
+              <img src="static/img/designers/hyeongyeong.webp" alt="현경 디자이너 일러스트" width="480" height="600" loading="lazy" decoding="async" class="h-full w-full object-cover">
+            </span>
+            
+            <span class="mt-3 block text-center text-[18px] font-extrabold leading-tight">현경 디자이너</span>
+            <span class="mt-1 block min-h-[2.5em] text-center text-[13px] font-semibold leading-snug text-teal-600">연장·쉐입·스톤 화려아트 강점</span>
+            <span class="mt-2 flex min-h-[44px] items-center justify-center rounded-full border-2 border-pine-800 text-[14px] font-bold shadow-retro bg-peach-500">
+              이 디자이너 선택</span>
+          </span>
+        </label>
+        
+        
+        <label class="group block cursor-pointer">
+          <input type="radio" name="staff" value="1b2002ff-af49-4ac2-b41e-bf45a24cbb6f" class="sel peer sr-only" >
+          <span class="flex h-full flex-col rounded-t-full rounded-b-[20px] border-2 border-pine-800 p-2.5 shadow-card transition group-hover:-translate-y-0.5 peer-focus-visible:outline peer-focus-visible:outline-4 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal-500 bg-cream-50">
+            
+            <span class="block aspect-[4/5] overflow-hidden rounded-t-full border-2 border-pine-800 bg-rose-100">
+              <img src="static/img/designers/sohyeon.webp" alt="소현 디자이너 일러스트" width="480" height="600" loading="lazy" decoding="async" class="h-full w-full object-cover">
+            </span>
+            
+            <span class="mt-3 block text-center text-[18px] font-extrabold leading-tight">소현 디자이너</span>
+            <span class="mt-1 block min-h-[2.5em] text-center text-[13px] font-semibold leading-snug text-teal-600">자석네일 전문, 쉐입에 진심. 꼼꼼한 케어와 자연스러운 무드</span>
+            <span class="mt-2 flex min-h-[44px] items-center justify-center rounded-full border-2 border-pine-800 text-[14px] font-bold shadow-retro bg-peach-500">
+              이 디자이너 선택</span>
+          </span>
+        </label>
+        
+        
+        <label class="group block cursor-pointer">
+          <input type="radio" name="staff" value="b92639ab-447d-4b59-803d-725daab5bd2d" class="sel peer sr-only" >
+          <span class="flex h-full flex-col rounded-t-full rounded-b-[20px] border-2 border-pine-800 p-2.5 shadow-card transition group-hover:-translate-y-0.5 peer-focus-visible:outline peer-focus-visible:outline-4 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal-500 bg-cream-50">
+            
+            <span class="block aspect-[4/5] overflow-hidden rounded-t-full border-2 border-pine-800 bg-tomato-500">
+              <img src="static/img/designers/yuri.webp" alt="유리 디자이너 일러스트" width="480" height="600" loading="lazy" decoding="async" class="h-full w-full object-cover">
+            </span>
+            
+            <span class="mt-3 block text-center text-[18px] font-extrabold leading-tight">유리 디자이너</span>
+            <span class="mt-1 block min-h-[2.5em] text-center text-[13px] font-semibold leading-snug text-teal-600">빠른 시술, 꼼꼼한 마무리. 다양한 아트와 감각적인 디자인</span>
+            <span class="mt-2 flex min-h-[44px] items-center justify-center rounded-full border-2 border-pine-800 text-[14px] font-bold shadow-retro bg-peach-500">
+              이 디자이너 선택</span>
+          </span>
+        </label>
+        
+        
+        <label class="group block cursor-pointer">
+          <input type="radio" name="staff" value="7d924364-53a8-46b4-ae86-fc451bf2ef8f" class="sel peer sr-only" >
+          <span class="flex h-full flex-col rounded-t-full rounded-b-[20px] border-2 border-pine-800 p-2.5 shadow-card transition group-hover:-translate-y-0.5 peer-focus-visible:outline peer-focus-visible:outline-4 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal-500 bg-cream-50">
+            
+            <span class="block aspect-[4/5] overflow-hidden rounded-t-full border-2 border-pine-800 bg-mint-100">
+              <img src="static/img/designers/owner.webp" alt="원장 일러스트" width="480" height="600" loading="lazy" decoding="async" class="h-full w-full object-cover">
+            </span>
+            
+            <span class="mt-3 block text-center text-[18px] font-extrabold leading-tight">원장</span>
+            <span class="mt-1 block min-h-[2.5em] text-center text-[13px] font-semibold leading-snug text-teal-600">원장 시술은 가격이 달라요. 이벤트·할인 적용 안 됨</span>
+            <span class="mt-2 flex min-h-[44px] items-center justify-center rounded-full border-2 border-pine-800 text-[14px] font-bold shadow-retro bg-peach-500">
+              이 디자이너 선택</span>
+          </span>
+        </label>
+        
+      </div>
+    </fieldset>
+
+    
+    <fieldset id="menu" class="mt-20 scroll-mt-24">
+      <legend class="sr-only">상품 선택</legend>
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="section-kicker" aria-hidden="true"><span class="step-badge">2</span>Menu</p>
+          <h2 class="font-display text-[30px] leading-tight sm:text-[40px]" aria-hidden="true">메뉴 &amp; 가격</h2>
+        </div>
+        <img src="static/img/stickers/nails.webp" alt="" aria-hidden="true" width="470" height="206" loading="lazy" class="w-[150px] sm:w-[190px]">
+      </div>
+      <p class="mt-2 text-[15px] text-pine-700">받고 싶은 상품을 골라 주세요. 가격이 정해지지 않은 상품은 상담 때 안내해 드려요.</p>
+      
+      <div class="mt-8 gap-6 lg:columns-2">
+        
+        <section id="menu-1" class="retro-card mb-6 scroll-mt-24 break-inside-avoid px-5 pb-4 pt-5 sm:px-7" aria-label="손">
+          <div class="flex items-end justify-between border-b-2 border-pine-800 pb-3">
+            <h3 class="font-script text-[22px] font-bold italic text-teal-600">손</h3>
+            <span class="text-[12px] text-pine-700">상품을 누르면 선택돼요</span>
+          </div>
+          <ul>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="bd570190-30b0-4877-af26-83211d633b18" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">기본 손젤+젤제거</span>
+                    <span class="block text-[13px] text-pine-700">50분</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">29,000원</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="587e266d-e61a-4bf1-8371-4452086ff1be" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">기본 손젤(제거 없음)</span>
+                    <span class="block text-[13px] text-pine-700">50분</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">29,000원</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="5e2753c0-1d89-486f-b31f-f38af53cd354" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">이달의아트 39</span>
+                    <span class="block text-[13px] text-pine-700">1시간</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">39,000원</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="1d26983a-d350-48dd-8792-9923ffc15fcb" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">이달의아트 45</span>
+                    <span class="block text-[13px] text-pine-700">1시간 20분</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">45,000원</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="d90ef99f-be91-4d80-9f46-30f3eb359cdd" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">이달의아트 55</span>
+                    <span class="block text-[13px] text-pine-700">1시간 30분</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">55,000원</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="b1c0dc27-15af-46a6-a444-fb8313154849" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">이달의아트 65</span>
+                    <span class="block text-[13px] text-pine-700">2시간</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">65,000원</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="1f57602e-b9a5-4dcc-b0ad-bb27f1e12055" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">연장 10손+원컬러</span>
+                    <span class="block text-[13px] text-pine-700">1시간 30분</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">84,000원</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="d6b65a32-10cc-4d44-950b-af5b64bba9ee" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">네일요 핫 핫 자석네일 (손만 해당됩니다)</span>
+                    <span class="block text-[13px] text-pine-700">1시간</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">39,000원</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="af83fddf-3497-4730-8fdc-f4c64ecab6ab" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">손케어+영양</span>
+                    <span class="block text-[13px] text-pine-700">30분</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">20,000원</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="b67c4772-1810-41e8-abfa-b29eeda5c773" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">연장 10손+이달의아트 39,45</span>
+                    <span class="block text-[13px] text-pine-700">2시간</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">상담 필요</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="dae7653c-cd22-4e7f-b069-04a7a7a7bd2a" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">타샵아트 (사진 보내주세요)</span>
+                    <span class="block text-[13px] text-pine-700">1시간 30분</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">상담 필요</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="dbabadbf-47c3-4dfb-9633-f2319ec86b89" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">연장 10손+이달의아트 55,65</span>
+                    <span class="block text-[13px] text-pine-700">2시간 30분</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">상담 필요</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="6b3488b3-8cb0-461a-90d9-5d79161ee0b1" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">그라이데이션,치크,파우더, 마블 네일</span>
+                    <span class="block text-[13px] text-pine-700">1시간</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">상담 필요</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="110f16a0-f36a-487c-83aa-51570c63db27" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">손젤+프랜치</span>
+                    <span class="block text-[13px] text-pine-700">1시간 25분</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">상담 필요</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="782bd94f-9693-43c5-8905-615245404358" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">수제크롬하츠네일</span>
+                    <span class="block text-[13px] text-pine-700">1시간 20분</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">상담 필요</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="315da353-d538-42ee-a056-798e3b472149" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">맨즈 손케어 + 영양</span>
+                    <span class="block text-[13px] text-pine-700">25분</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">30,000원</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+          </ul>
+        </section>
+        
+        <section id="menu-2" class="retro-card mb-6 scroll-mt-24 break-inside-avoid px-5 pb-4 pt-5 sm:px-7" aria-label="손+발">
+          <div class="flex items-end justify-between border-b-2 border-pine-800 pb-3">
+            <h3 class="font-script text-[22px] font-bold italic text-teal-600">손+발</h3>
+            <span class="text-[12px] text-pine-700">상품을 누르면 선택돼요</span>
+          </div>
+          <ul>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="203fc4b7-e032-48ef-808c-2d2adce90756" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">손젤+발젤 (원컬러)</span>
+                    <span class="block text-[13px] text-pine-700">2시간</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">65,000원</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+          </ul>
+        </section>
+        
+        <section id="menu-3" class="retro-card mb-6 scroll-mt-24 break-inside-avoid px-5 pb-4 pt-5 sm:px-7" aria-label="발">
+          <div class="flex items-end justify-between border-b-2 border-pine-800 pb-3">
+            <h3 class="font-script text-[22px] font-bold italic text-teal-600">발</h3>
+            <span class="text-[12px] text-pine-700">상품을 누르면 선택돼요</span>
+          </div>
+          <ul>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="966812bb-5514-40d2-b9a3-148d68c7e27f" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">패디 원컬러[발젤 기본]</span>
+                    <span class="block text-[13px] text-pine-700">1시간</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">40,000원</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="871c8e13-dda5-4e67-8a1c-02d87bdd2ddf" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">패디 아트 45</span>
+                    <span class="block text-[13px] text-pine-700">1시간</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">45,000원</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="f06fd645-b0cb-44b8-9e43-26b6945a7ca5" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">패디 아트 50</span>
+                    <span class="block text-[13px] text-pine-700">1시간 20분</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">50,000원</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="af9e2a29-8089-4057-a04f-83b7764ecd3f" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">발케어 + 영양</span>
+                    <span class="block text-[13px] text-pine-700">시간 상담</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">30,000원</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="7c331004-22f6-4c99-a4df-fc69118be30f" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">패디자석 &lt;발만 선택해주세요&gt;</span>
+                    <span class="block text-[13px] text-pine-700">50분</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">50,000원</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+          </ul>
+        </section>
+        
+        <section id="menu-4" class="retro-card mb-6 scroll-mt-24 break-inside-avoid px-5 pb-4 pt-5 sm:px-7" aria-label="젤 제거">
+          <div class="flex items-end justify-between border-b-2 border-pine-800 pb-3">
+            <h3 class="font-script text-[22px] font-bold italic text-teal-600">젤 제거</h3>
+            <span class="text-[12px] text-pine-700">상품을 누르면 선택돼요</span>
+          </div>
+          <ul>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="a5bc0aa5-caa9-41ec-88a2-e75c20e0aef3" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">타샵젤제거</span>
+                    <span class="block text-[13px] text-pine-700">30분</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">15,000원</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+            
+            <li class="border-b border-dashed border-pine-100 last:border-0">
+              <label class="flex min-h-[56px] cursor-pointer items-center py-2.5">
+                <input type="radio" name="product" value="fd9eec5a-083a-4b99-95a1-c25c395cf928" class="sel peer sr-only" >
+                <span class="flex min-w-0 flex-1 items-end rounded-lg px-1 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug ">자걉젤제거</span>
+                    <span class="block text-[13px] text-pine-700">30분</span>
+                  </span>
+                  <span class="leader hidden sm:block" aria-hidden="true"></span>
+                  <span class="ml-3 shrink-0 whitespace-nowrap text-[15px] font-bold sm:ml-0">1,000원</span>
+                </span>
+                <span class="ml-3 inline-flex h-9 shrink-0 items-center rounded-full border-2 border-pine-800 px-3 text-[13px] font-bold bg-cream-50">선택</span>
+              </label>
+            </li>
+            
+          </ul>
+        </section>
+        
+      </div>
+      <p class="mt-3 text-[13px] text-pine-700">선택한 상품은 아래 예약 정보에 자동으로 들어가요.</p>
+    </fieldset>
+
+    
+    <section id="reserve" class="mt-20 scroll-mt-24" aria-labelledby="dt-title">
+      <div class="flex items-end gap-3 sm:gap-4">
+        <div class="shrink-0">
+          <p class="section-kicker" aria-hidden="true"><span class="step-badge">3</span>Reservation</p>
+          <h2 id="dt-title" class="font-display text-[28px] leading-tight sm:text-[40px]">날짜와 시간 고르기</h2>
+        </div>
+        
+        <div class="mb-1.5 flex h-[40px] min-w-0 flex-1 overflow-hidden sm:mb-2 sm:h-[64px]" aria-hidden="true">
+          <img src="static/img/stickers/rainbow-curve.webp" alt="" width="200" height="157" loading="lazy" decoding="async" class="h-full w-auto shrink-0">
+          <span class="rainbow-band -ml-px h-full flex-1"></span>
+        </div>
+      </div>
+      <p class="mt-2 text-[15px] text-pine-700">날짜를 고르면 10AM부터 10PM까지 30분 단위로 시간이 나와요.</p>
+
+      <div class="retro-card relative mt-8 p-5 sm:p-7" aria-live="polite">
+        <img src="static/img/stickers/stamp.webp" alt="" aria-hidden="true" width="331" height="304" loading="lazy" class="pointer-events-none absolute -right-5 -top-10 hidden w-24 rotate-12 lg:block">
+        <ul class="flex flex-wrap gap-2 text-[14px]" aria-label="선택한 내용">
+          
+          <li class="rounded-full border-2 border-pine-800 px-4 py-1.5 font-bold bg-cream-50">디자이너 미선택</li>
+          
+          <li class="rounded-full border-2 border-pine-800 px-4 py-1.5 font-bold bg-cream-50">상품 미선택</li>
+          
+          <li class="rounded-full border-2 border-pine-800 px-4 py-1.5 font-bold bg-teal-600 text-white">12월 8일 (화)</li>
+          
+          <li class="rounded-full border-2 border-pine-800 px-4 py-1.5 font-bold bg-cream-50">시간 미선택</li>
+          
+        </ul>
+
+        <div class="mt-6 grid gap-8 md:grid-cols-[300px_minmax(0,1fr)]">
+          <fieldset>
+            <legend class="sr-only">날짜 선택</legend>
+            
+            <div class="flex items-center justify-between">
+              <button type="submit" name="month" value="" disabled aria-label="이전 달"
+                      class="grid h-11 w-11 place-items-center rounded-full border-2 border-pine-800 bg-cream-50 text-xl hover:bg-white disabled:opacity-30">‹</button>
+              <p class="font-display text-[20px]">2026년 12월</p>
+              <button type="submit" name="month" value="2027-01"  aria-label="다음 달"
+                      class="grid h-11 w-11 place-items-center rounded-full border-2 border-pine-800 bg-cream-50 text-xl hover:bg-white disabled:opacity-30">›</button>
+            </div>
+            <div class="mt-3 grid grid-cols-7 text-center text-[13px] font-bold" aria-hidden="true">
+              <span class="py-1 text-tomato-600">일</span><span class="py-1 ">월</span><span class="py-1 ">화</span><span class="py-1 ">수</span><span class="py-1 ">목</span><span class="py-1 ">금</span><span class="py-1 ">토</span>
+            </div>
+            <div class="grid grid-cols-7 gap-y-1 text-center">
+              
+                <span></span>
+              
+                <span></span>
+              
+                
+                <label class="grid place-items-center ">
+                  <input type="radio" name="date" value="2026-12-01" class="sel peer sr-only" disabled  aria-label="12월 1일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    font-normal text-pine-900/30
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">1</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center ">
+                  <input type="radio" name="date" value="2026-12-02" class="sel peer sr-only" disabled  aria-label="12월 2일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    font-normal text-pine-900/30
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">2</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center ">
+                  <input type="radio" name="date" value="2026-12-03" class="sel peer sr-only" disabled  aria-label="12월 3일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    font-normal text-pine-900/30
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">3</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center ">
+                  <input type="radio" name="date" value="2026-12-04" class="sel peer sr-only" disabled  aria-label="12월 4일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    font-normal text-pine-900/30
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">4</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center ">
+                  <input type="radio" name="date" value="2026-12-05" class="sel peer sr-only" disabled  aria-label="12월 5일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    font-normal text-pine-900/30
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">5</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center ">
+                  <input type="radio" name="date" value="2026-12-06" class="sel peer sr-only" disabled  aria-label="12월 6일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    font-normal text-pine-900/30
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">6</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center ">
+                  <input type="radio" name="date" value="2026-12-07" class="sel peer sr-only" disabled  aria-label="12월 7일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    font-normal text-pine-900/30
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">7</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-08" class="sel peer sr-only"  checked aria-label="12월 8일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">8</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-09" class="sel peer sr-only"   aria-label="12월 9일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">9</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-10" class="sel peer sr-only"   aria-label="12월 10일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">10</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-11" class="sel peer sr-only"   aria-label="12월 11일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">11</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-12" class="sel peer sr-only"   aria-label="12월 12일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">12</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-13" class="sel peer sr-only"   aria-label="12월 13일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">13</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-14" class="sel peer sr-only"   aria-label="12월 14일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">14</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-15" class="sel peer sr-only"   aria-label="12월 15일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">15</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-16" class="sel peer sr-only"   aria-label="12월 16일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">16</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-17" class="sel peer sr-only"   aria-label="12월 17일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">17</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-18" class="sel peer sr-only"   aria-label="12월 18일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">18</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-19" class="sel peer sr-only"   aria-label="12월 19일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">19</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-20" class="sel peer sr-only"   aria-label="12월 20일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">20</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-21" class="sel peer sr-only"   aria-label="12월 21일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">21</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-22" class="sel peer sr-only"   aria-label="12월 22일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">22</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-23" class="sel peer sr-only"   aria-label="12월 23일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">23</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-24" class="sel peer sr-only"   aria-label="12월 24일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">24</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-25" class="sel peer sr-only"   aria-label="12월 25일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">25</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-26" class="sel peer sr-only"   aria-label="12월 26일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">26</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-27" class="sel peer sr-only"   aria-label="12월 27일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">27</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-28" class="sel peer sr-only"   aria-label="12월 28일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">28</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-29" class="sel peer sr-only"   aria-label="12월 29일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">29</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-30" class="sel peer sr-only"   aria-label="12월 30일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">30</span>
+                </label>
+                
+              
+                
+                <label class="grid place-items-center cursor-pointer">
+                  <input type="radio" name="date" value="2026-12-31" class="sel peer sr-only"   aria-label="12월 31일">
+                  <span class="grid h-11 w-11 place-items-center rounded-xl border-2 border-transparent text-[16px] font-semibold transition
+                    hover:border-pine-800/40
+                    peer-checked:border-pine-800 peer-checked:bg-peach-500 peer-checked:font-extrabold peer-checked:shadow-retro
+                    peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-teal-500">31</span>
+                </label>
+                
+              
+                <span></span>
+              
+                <span></span>
+              
+            </div>
+            <p class="mt-3 flex items-center gap-4 text-[13px]">
+              <span class="inline-flex items-center gap-1.5"><span class="h-3.5 w-3.5 rounded border-2 border-pine-800 bg-peach-500"></span>선택</span>
+              <span class="inline-flex items-center gap-1.5"><span class="h-3.5 w-3.5 rounded border-2 border-dashed border-pine-800"></span>예약 마감</span>
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend class="font-display text-[20px]">12월 8일 (화)</legend>
+            <p class="mt-0.5 text-[14px] text-pine-700">먼저 디자이너와 상품을 골라 주세요. 예약 가능한 시간이 표시돼요.</p>
+            
+            <div class="scroll-thin mt-3 max-h-[520px] space-y-1.5 overflow-y-auto pr-1">
+              
+              
+              
+              <div data-slot="10:00" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">10AM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="10:30" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">10:30AM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="11:00" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">11AM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="11:30" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">11:30AM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="12:00" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">12PM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="12:30" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">12:30PM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="13:00" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">1PM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="13:30" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">1:30PM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="14:00" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">2PM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="14:30" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">2:30PM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="15:00" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">3PM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="15:30" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">3:30PM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="16:00" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">4PM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="16:30" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">4:30PM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="17:00" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">5PM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="17:30" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">5:30PM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="18:00" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">6PM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="18:30" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">6:30PM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="19:00" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">7PM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="19:30" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">7:30PM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="20:00" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">8PM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="20:30" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">8:30PM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="21:00" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">9PM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+              
+              
+              <div data-slot="21:30" data-status="unknown" data-selected="false" class="flex items-center gap-3 border-b border-dashed border-pine-100 pb-1.5">
+                <span class="w-[76px] shrink-0 text-[14px] font-bold">9:30PM</span>
+                
+                <span class="flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-4 text-[15px] border-pine-100 text-pine-900/45 ">선택 필요</span>
+                
+              </div>
+              
+            </div>
+          </fieldset>
+        </div>
+
+        <noscript><button class="retro-pill mt-4 bg-cream-50">선택 적용</button></noscript>
+
+        <div class="mt-7 border-t-2 border-dashed border-pine-800 pt-6" aria-labelledby="info-title">
+          <h3 id="info-title" class="sr-only">예약 정보 입력</h3>
+
+          
+
+          
+          <div class="mt-5 grid gap-4 lg:grid-cols-2">
+            
+            <section class="overflow-hidden rounded-2xl border-2 border-pine-800 bg-cream-50 shadow-retro" aria-labelledby="policy-title">
+              <h3 id="policy-title" class="flex items-center gap-2 border-b-2 border-pine-800 bg-tomato-600 px-4 py-2.5 text-[17px] font-extrabold text-white">
+                <span aria-hidden="true">⚠</span>예약 전 꼭 확인해 주세요</h3>
+              <ul class="space-y-2.5 px-4 py-4 text-[16px] font-semibold leading-relaxed text-pine-900">
+                
+                <li class="flex gap-2.5"><span class="mt-[0.55em] h-2 w-2 shrink-0 rounded-full bg-tomato-500" aria-hidden="true"></span><span>당일·전날 예약 변경과 취소는 할 수 없어요.</span></li>
+                
+                <li class="flex gap-2.5"><span class="mt-[0.55em] h-2 w-2 shrink-0 rounded-full bg-tomato-500" aria-hidden="true"></span><span>예약금은 시간 확보를 위한 비용이라 당일 취소나 노쇼 시 환불되지 않아요.</span></li>
+                
+                <li class="flex gap-2.5"><span class="mt-[0.55em] h-2 w-2 shrink-0 rounded-full bg-tomato-500" aria-hidden="true"></span><span>15분 이상 늦으면 노쇼로 처리돼요.</span></li>
+                
+              </ul>
+            </section>
+            
+            
+            <section class="overflow-hidden rounded-2xl border-2 border-pine-800 bg-cream-50 shadow-retro" aria-labelledby="notice-title">
+              <h3 id="notice-title" class="flex items-center gap-2 border-b-2 border-pine-800 bg-teal-600 px-4 py-2.5 text-[17px] font-extrabold text-white">
+                <span aria-hidden="true">📌</span>예약 전 필독사항</h3>
+              <p class="whitespace-pre-line px-4 py-4 text-[16px] leading-[1.8] text-pine-900">모든 젤 시술에는 케어가 포함되어 있습니다.
+타샵젤제거 네이버 포토 리뷰 이벤트는 젤 시술 시에만 적용됩니다. (제거만 / 케어+영양 항목에는 적용되지 않습니다)
+연장 제거는 별도 추가 요금이 있습니다. (연장 제거 1p 1,000원, 젤 제거 항목과 별도로 연장제거 항목 필수 선택)
+손젤 원컬러: 젤 제거가 있어도 &#39;타샵젤제거 / 자샵젤제거&#39;를 따로 고르지 말고 [기본 손젤+젤제거] 메뉴로 예약해 주세요.
+자석네일도 제거를 따로 고르지 않고 &#39;네일요 핫 핫 자석네일&#39; 항목으로 예약해 주세요.
+이달의아트 및 기타 시술(원컬러 제외)은 젤 제거 항목을 반드시 따로 선택해 주세요. 예) 타샵젤제거 + 이달의아트 39</p>
+            </section>
+            
+          </div>
+          
+
+          
+          <div class="mt-5 grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.6fr)_auto] md:items-end">
+            <div>
+              <label for="f-name" class="mb-1.5 block text-[14px] font-bold">이름</label>
+              <input id="f-name" name="name" value="" autocomplete="name" maxlength="20" placeholder="홍길동"
+                     class="h-12 w-full rounded-2xl border-2 border-pine-800 bg-cream-50 px-4 text-[16px] placeholder:text-pine-900/40 focus:outline-none focus:ring-2 focus:ring-peach-500" >
+              
+            </div>
+            <div>
+              <label for="f-phone" class="mb-1.5 block text-[14px] font-bold">연락처</label>
+              <input id="f-phone" name="phone" value="" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-0000-0000"
+                     class="h-12 w-full rounded-2xl border-2 border-pine-800 bg-cream-50 px-4 text-[16px] placeholder:text-pine-900/40 focus:outline-none focus:ring-2 focus:ring-peach-500" >
+              
+            </div>
+            <div>
+              <label for="f-memo" class="mb-1.5 block text-[14px] font-bold">요청사항 (선택)</label>
+              <input id="f-memo" name="memo" value="" maxlength="300" placeholder="원하는 컬러나 디자인이 있다면 적어 주세요"
+                     class="h-12 w-full rounded-2xl border-2 border-pine-800 bg-cream-50 px-4 text-[16px] placeholder:text-pine-900/40 focus:outline-none focus:ring-2 focus:ring-peach-500">
+              
+            </div>
+            
+            <button type="submit" disabled
+                    disabled
+                    class="retro-pill h-12 bg-peach-500 px-7 text-[16px] hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-500 disabled:cursor-not-allowed disabled:border-pine-800/40 disabled:bg-cream-200 disabled:text-pine-900/45 disabled:shadow-none">미리보기에서는 예약할 수 없어요</button>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+  </form>
+
+  
+  
+  
+</div>
+</main>
+
+  <footer class="mt-16 border-t-2 border-pine-800 bg-cream-300/60 pb-8 pt-8 text-center text-[14px]">
+    
+      <p class="font-display text-[17px]">네일요</p>
+      <p class="mt-1 text-pine-700">전화 0507-1314-2939 · 카카오톡 채널 @Nailyo</p>
+    
+    <p class="mt-2 font-bold underline underline-offset-2">개인정보처리방침</p>
+    <p class="mt-1 text-pine-700">예약금 입금이 확인되면 예약이 확정돼요</p>
+  </footer>
+  <div class="retro-stripe h-2" aria-hidden="true"></div>
+</body>
+</html>
